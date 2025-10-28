@@ -4,30 +4,39 @@ namespace App\Constants;
 
 class TransactionColumns
 {
-    public const ID               = 'id'; // Primary Key
-    public const ID_AKUN          = 'id_akun'; // Foreign Key ke tabel akun.id
-    public const TANGGAL          = 'tanggal'; // Tanggal transaksi
-    public const KETERANGAN       = 'keterangan'; // Deskripsi transaksi
-    public const JUMLAH           = 'jumlah'; // Nominal transaksi
-    public const JENIS            = 'jenis'; // "DEBIT" atau "KREDIT"
-    public const REFERENSI        = 'referensi'; // Nomor referensi opsional
-    public const SALDO_SETELAH    = 'saldo_setelah'; // Saldo setelah transaksi ini
-    public const CREATED_AT       = 'created_at';
-    public const UPDATED_AT       = 'updated_at';
+    // Primary Key
+    public const ID = 'id'; // Kunci utama (identifier unik)
+
+    // Relasi dan referensi
+    public const TRANSACTION_GROUP_ID = 'transaction_group_id'; // ID grup transaksi (UUID unik)
+    public const USER_ID = 'user_id'; // Kunci asing (Foreign Key) mengacu ke tabel users.id
+    public const ACCOUNT_ID = 'account_id'; // Kunci asing (Foreign Key) mengacu ke tabel financial_accounts.id
+
+    // Informasi transaksi
+    public const ENTRY_TYPE = 'entry_type'; // Jenis transaksi: 'debit' atau 'kredit'
+    public const AMOUNT = 'amount'; // Jumlah nominal transaksi (bilangan besar)
+    public const BALANCE_EFFECT = 'balance_effect'; // Efek terhadap saldo: 'menambah' atau 'mengurangi'
+    public const DESCRIPTION = 'description'; // Deskripsi transaksi
+    public const IS_BALANCE = 'is_balance'; // Status apakah transaksi merupakan penyeimbang (true/false)
+
+    // Kolom waktu
+    public const CREATED_AT = 'created_at'; // Waktu pembuatan data
+    public const UPDATED_AT = 'updated_at'; // Waktu pembaruan data
 
     /**
-     * Mendapatkan kolom yang bisa diisi (tidak termasuk id, dibuat_pada, diperbarui_pada)
+     * Mengembalikan daftar kolom yang dapat diisi (fillable)
      */
     public static function getFillable(): array
     {
         return [
-            self::ID_AKUN,
-            self::TANGGAL,
-            self::KETERANGAN,
-            self::JUMLAH,
-            self::JENIS,
-            self::REFERENSI,
-            self::SALDO_SETELAH,
+            self::TRANSACTION_GROUP_ID,
+            self::USER_ID,
+            self::ACCOUNT_ID,
+            self::ENTRY_TYPE,
+            self::AMOUNT,
+            self::BALANCE_EFFECT,
+            self::DESCRIPTION,
+            self::IS_BALANCE,
         ];
     }
 }
